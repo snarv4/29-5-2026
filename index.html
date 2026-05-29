@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos Automotrices: Alta Competición</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">MOTO<span>TECH</span></div>
+        <nav>
+            <button class="nav-btn active" data-target="all">Todos</button>
+            <button class="nav-btn" data-target="f1">Fórmula 1</button>
+            <button class="nav-btn" data-target="fe">Fórmula E</button>
+            <button class="nav-btn" data-target="rally">Rally</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Fundamentos y Funcionamiento Automotriz</h1>
+        <p>Explora la ingeniería de vanguardia detrás de las disciplinas más exigentes del automovilismo mundial.</p>
+    </section>
+
+    <main class="container">
+        
+        <section class="category-card f1" id="f1">
+            <div class="card-header">
+                <h2>Fórmula 1</h2>
+                <span class="badge badge-warm">Cúspide Híbrida</span>
+            </div>
+            <p class="description">La F1 es el laboratorio flotante de la eficiencia energética y la aerodinámica extrema.</p>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h3>Unidad de Potencia</h3>
+                    <p>Motores V6 Turbo de 1.6 litros acoplados a dos motores eléctricos: el MGU-K (cinético) y el MGU-H (gases de escape), logrando una eficiencia térmica superior al 50%.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>Aerodinámica</h3>
+                    <p>Uso del <strong>Efecto Suelo</strong> mediante túneles Venturi bajo el auto para "pegarlo" al asfalto, complementado con el alerón trasero móvil (DRS) para reducir la resistencia.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-card fe" id="fe">
+            <div class="card-header">
+                <h2>Fórmula E</h2>
+                <span class="badge badge-cold">Electrificación Pura</span>
+            </div>
+            <p class="description">El banco de pruebas urbano para el futuro de la movilidad eléctrica masiva.</p>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h3>Tren Motriz Eléctrico</h3>
+                    <p>Ausencia de motor de combustión. Utilizan un motor eléctrico trasero (y uno delantero de regeneración) que entrega el torque de forma instantánea, alcanzando eficiencias del 95%.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>Regeneración de Energía</h3>
+                    <p>Los autos del Gen3 no tienen frenos hidráulicos traseros tradicionales; se detienen casi por completo mediante la resistencia del motor eléctrico, recuperando hasta el 40% de la energía de la carrera.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-card rally" id="rally">
+            <div class="card-header">
+                <h2>Rally (WRC)</h2>
+                <span class="badge badge-rally">Resistencia Híbrida</span>
+            </div>
+            <p class="description">Ingeniería diseñada para soportar impactos severos, saltos y superficies de baja adherencia.</p>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h3>Tracción Total (AWD)</h3>
+                    <p>Sistemas de tracción en las cuatro ruedas con diferenciales mecánicos que distribuyen el par de manera óptima entre ejes para garantizar el control en grava, nieve o asfalto.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>Suspensión de Largo Recorrido</h3>
+                    <p>Amortiguadores hidráulicos avanzados con recorridos de hasta 300mm, capaces de absorber saltos de metros de altura y mantener los neumáticos en contacto con el suelo.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MotoTech Fundamentos. Diseñado con pasión por la ingeniería.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
