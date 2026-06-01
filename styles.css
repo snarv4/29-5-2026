@@ -1,187 +1,591 @@
 /* ---- CONFIGURACIÓN GENERAL Y PALETA ---- */
 :root {
-    --bg-dark: #0f172a;       /* Azul marino muy oscuro (Fondo) */
-    --bg-card: #1e293b;       /* Gris azulado (Tarjetas) */
-    --text-main: #f8fafc;     /* Blanco suave */
-    --text-muted: #94a3b8;    /* Gris claro */
+    --bg-dark: #0a0e27;
+    --bg-card: #1a1f3a;
+    --bg-hover: #252d48;
+    --text-main: #f0f4f8;
+    --text-muted: #8b95b0;
     
-    /* Variaciones Cálidas y Frías */
-    --f1-warm: #ef4444;       /* Rojo vivo (Cálido) */
-    --fe-cold: #06b6d4;       /* Cian/Azul eléctrico (Frío) */
-    --rally-warm: #f97316;    /* Naranja tierra (Cálido) */
+    --f1-color: #ef4444;
+    --fe-color: #06b6d4;
+    --motogp-color: #8b5cf6;
+    --rally-color: #f97316;
+    --endurance-color: #10b981;
+    --turismo-color: #ec4899;
+    --karting-color: #f59e0b;
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* DARK MODE */
+body.light-mode {
+    --bg-dark: #f5f7fa;
+    --bg-card: #ffffff;
+    --bg-hover: #f0f4f8;
+    --text-main: #1a202c;
+    --text-muted: #4a5568;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     background-color: var(--bg-dark);
     color: var(--text-main);
     line-height: 1.6;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: var(--transition);
 }
 
-/* ---- NAVBAR ---- */
+/* ---- HEADER Y NAVBAR ---- */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 10%;
-    background-color: rgba(15, 23, 42, 0.9);
+    padding: 1.25rem 5%;
+    background: rgba(10, 14, 39, 0.8);
     position: sticky;
     top: 0;
     z-index: 100;
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.3);
     backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 800;
     letter-spacing: 1.5px;
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .logo span {
-    color: var(--fe-cold);
+    color: var(--fe-color);
 }
 
-nav {
+.nav-primary {
     display: flex;
-    gap: 1rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
 .nav-btn {
     background: transparent;
-    border: 1px solid #334155;
+    border: 1px solid rgba(51, 65, 85, 0.5);
     color: var(--text-muted);
-    padding: 0.5rem 1.2rem;
+    padding: 0.6rem 1rem;
     cursor: pointer;
-    border-radius: 20px;
-    transition: all 0.3s ease;
+    border-radius: 8px;
+    transition: var(--transition);
     font-weight: 500;
+    font-size: 0.9rem;
 }
 
-.nav-btn:hover, .nav-btn.active {
-    color: var(--text-main);
+.nav-btn:hover {
     border-color: var(--text-main);
-    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: var(--transition);
+    color: var(--text-main);
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(20deg);
 }
 
 /* ---- HERO SECTION ---- */
 .hero {
     text-align: center;
-    padding: 5rem 1rem;
-    background: linear-gradient(180deg, rgba(30,41,59,0.5) 0%, rgba(15,17,42,0) 100%);
+    padding: 5rem 2rem;
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.1) 0%, rgba(15, 17, 42, 0) 100%);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.2);
 }
 
 .hero h1 {
-    font-size: 2.8rem;
+    font-size: 3.5rem;
     margin-bottom: 1rem;
-    font-weight: 700;
+    font-weight: 800;
+    background: linear-gradient(135deg, #06b6d4, #ec4899, #f97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
 }
 
 .hero p {
     color: var(--text-muted);
-    max-width: 600px;
-    margin: 0 auto;
-    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    font-size: 1.2rem;
 }
 
-/* ---- CONTENEDOR Y TARJETAS ---- */
+.search-container {
+    max-width: 600px;
+    margin: 2rem auto 0;
+}
+
+.search-input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--fe-color);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+    background: rgba(6, 182, 212, 0.05);
+}
+
+/* ---- CONTENEDOR ---- */
 .container {
-    max-width: 1100px;
-    margin: 0 auto 5rem auto;
-    padding: 0 1rem;
+    max-width: 1200px;
+    margin: 0 auto 5rem;
+    padding: 0 2rem;
     display: flex;
     flex-direction: column;
     gap: 3rem;
 }
 
+/* ---- TARJETAS ---- */
 .category-card {
-    background-color: var(--bg-card);
-    border-radius: 12px;
+    background: var(--bg-card);
+    border-radius: 16px;
     padding: 2.5rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    transition: transform 0.4s ease, opacity 0.4s ease, max-height 0.4s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
     border-left: 6px solid transparent;
+    border-top: 1px solid rgba(51, 65, 85, 0.2);
+    position: relative;
+    overflow: hidden;
 }
 
-/* Bordes personalizados para la variación de temperaturas de color */
-.category-card.f1 { border-left-color: var(--f1-warm); }
-.category-card.fe { border-left-color: var(--fe-cold); }
-.category-card.rally { border-left-color: var(--rally-warm); }
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--category-color), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.category-card:hover::before {
+    opacity: 1;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.category-card.f1 { --category-color: var(--f1-color); border-left-color: var(--f1-color); }
+.category-card.fe { --category-color: var(--fe-color); border-left-color: var(--fe-color); }
+.category-card.motogp { --category-color: var(--motogp-color); border-left-color: var(--motogp-color); }
+.category-card.rally { --category-color: var(--rally-color); border-left-color: var(--rally-color); }
+.category-card.endurance { --category-color: var(--endurance-color); border-left-color: var(--endurance-color); }
+.category-card.turismo { --category-color: var(--turismo-color); border-left-color: var(--turismo-color); }
+.category-card.karting { --category-color: var(--karting-color); border-left-color: var(--karting-color); }
 
 .card-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    gap: 1.5rem;
 }
 
 .card-header h2 {
-    font-size: 2rem;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
 }
 
-/* Badges / Etiquetas */
-.badge {
-    padding: 0.25rem 0.75rem;
-    border-radius: 50px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
+.category-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
 }
-.badge-warm { background-color: rgba(239, 68, 68, 0.2); color: var(--f1-warm); }
-.badge-cold { background-color: rgba(6, 182, 212, 0.2); color: var(--fe-cold); }
-.badge-rally { background-color: rgba(249, 115, 22, 0.2); color: var(--rally-warm); }
+
+.badge {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.badge-f1 { background: rgba(239, 68, 68, 0.15); color: var(--f1-color); border: 1px solid rgba(239, 68, 68, 0.3); }
+.badge-fe { background: rgba(6, 182, 212, 0.15); color: var(--fe-color); border: 1px solid rgba(6, 182, 212, 0.3); }
+.badge-motogp { background: rgba(139, 92, 246, 0.15); color: var(--motogp-color); border: 1px solid rgba(139, 92, 246, 0.3); }
+.badge-rally { background: rgba(249, 115, 22, 0.15); color: var(--rally-color); border: 1px solid rgba(249, 115, 22, 0.3); }
+.badge-endurance { background: rgba(16, 185, 129, 0.15); color: var(--endurance-color); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-turismo { background: rgba(236, 72, 153, 0.15); color: var(--turismo-color); border: 1px solid rgba(236, 72, 153, 0.3); }
+.badge-karting { background: rgba(245, 158, 11, 0.15); color: var(--karting-color); border: 1px solid rgba(245, 158, 11, 0.3); }
 
 .description {
     color: var(--text-muted);
-    font-size: 1.1rem;
-    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
 }
 
-/* Grid de detalles técnicos */
+.expand-btn {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));
+    border: 1px solid var(--category-color);
+    color: var(--category-color);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.expand-btn:hover {
+    background: linear-gradient(135deg, var(--category-color), typeof(var(--category-color), 'hsl' ));
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px var(--category-color, rgba(0,0,0,0.2));
+}
+
+.expand-btn.active {
+    transform: rotate(180deg);
+}
+
+.tech-details {
+    display: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+.tech-details.show {
+    display: block;
+    max-height: 10000px;
+    opacity: 1;
+}
+
 .tech-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 2rem;
+    margin-top: 1.5rem;
 }
 
 .tech-item {
-    background-color: rgba(15, 23, 42, 0.4);
+    background: linear-gradient(135deg, rgba(255,255,255, 0.05), rgba(255,255,255, 0.02));
     padding: 1.5rem;
-    border-radius: 8px;
-    border: 1px solid #334155;
+    border-radius: 12px;
+    border: 1px solid rgba(51, 65, 85, 0.3);
+    transition: var(--transition);
+}
+
+.tech-item:hover {
+    border-color: var(--category-color);
+    background: linear-gradient(135deg, rgba(255,255,255, 0.08), rgba(255,255,255, 0.03));
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
 }
 
 .tech-item h3 {
-    margin-bottom: 0.5rem;
-    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+    color: var(--category-color);
 }
-
-/* Cambios de color en títulos según la categoría */
-.f1 .tech-item h3 { color: var(--f1-warm); }
-.fe .tech-item h3 { color: var(--fe-cold); }
-.rally .tech-item h3 { color: var(--rally-warm); }
 
 .tech-item p {
     color: var(--text-muted);
     font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ---- TARJETAS DE EQUIPOS F1 ---- */
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.team-card {
+    background: linear-gradient(135deg, rgba(255,255,255, 0.05), rgba(255,255,255, 0.02));
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--team-color, #334155);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.team-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--team-color, #334155);
+    opacity: 0.8;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--team-color, #334155);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, rgba(255,255,255, 0.1), rgba(255,255,255, 0.05));
+}
+
+.team-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--team-color, #334155);
+}
+
+.team-header h4 {
+    font-size: 1.25rem;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.team-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.team-stat {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+    padding: 0.25rem 0;
+}
+
+.team-stat strong {
+    color: var(--team-color, var(--fe-color));
+    font-weight: 600;
+}
+
+.team-description {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(51, 65, 85, 0.3);
+    font-style: italic;
+}
+
+/* ---- GLOSARIO ---- */
+.glossary-section {
+    max-width: 1200px;
+    margin: 5rem auto;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(6, 182, 212, 0.05));
+    border-radius: 16px;
+    border: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+.glossary-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.glossary-item {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(51, 65, 85, 0.3);
+    transition: var(--transition);
+}
+
+.glossary-item:hover {
+    border-color: #06b6d4;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(6, 182, 212, 0.1);
+}
+
+.glossary-item h4 {
+    color: var(--fe-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+}
+
+.glossary-item p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ---- TABLA COMPARATIVA ---- */
+.comparison-section {
+    max-width: 1200px;
+    margin: 5rem auto;
+    padding: 2rem;
+}
+
+.comparison-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #f97316, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(51, 65, 85, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.comparison-table thead {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));
+}
+
+.comparison-table th {
+    padding: 1.25rem;
+    text-align: left;
+    font-weight: 700;
+    color: var(--fe-color);
+    border-bottom: 2px solid rgba(6, 182, 212, 0.3);
+}
+
+.comparison-table td {
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.2);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.comparison-table tr:hover {
+    background: rgba(6, 182, 212, 0.05);
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
 }
 
 /* ---- FOOTER ---- */
 footer {
     text-align: center;
-    padding: 2rem;
-    color: #475569;
-    border-top: 1px solid #1e293b;
+    padding: 3rem 2rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(51, 65, 85, 0.3);
     font-size: 0.9rem;
+    margin-top: 5rem;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.2));
 }
 
-/* Clase útil para JavaScript (Ocultar secciones) */
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav-primary {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .card-header {
+        flex-direction: column;
+    }
+    
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .comparison-table {
+        font-size: 0.85rem;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.75rem;
+    }
+}
+
+/* ---- UTILIDADES ---- */
 .hidden {
     display: none !important;
+}
+
+strong {
+    color: var(--text-main);
+    font-weight: 600;
 }

@@ -3,86 +3,639 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fundamentos Automotrices: Alta Competición</title>
+    <title>Deporte Motor - Enciclopedia Técnica Completa</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <header>
-        <div class="logo">MOTO<span>TECH</span></div>
-        <nav>
+        <div class="logo">MOTOR<span>LAB</span></div>
+        <nav class="nav-primary">
             <button class="nav-btn active" data-target="all">Todos</button>
-            <button class="nav-btn" data-target="f1">Fórmula 1</button>
+            <button class="nav-btn" data-target="f1">F1</button>
             <button class="nav-btn" data-target="fe">Fórmula E</button>
+            <button class="nav-btn" data-target="motogp">MotoGP</button>
             <button class="nav-btn" data-target="rally">Rally</button>
+            <button class="nav-btn" data-target="endurance">Resistencia</button>
+            <button class="nav-btn" data-target="turismo">Turismo</button>
+            <button class="nav-btn" data-target="karting">Karting</button>
         </nav>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
     </header>
 
     <section class="hero">
-        <h1>Fundamentos y Funcionamiento Automotriz</h1>
-        <p>Explora la ingeniería de vanguardia detrás de las disciplinas más exigentes del automovilismo mundial.</p>
+        <h1>Deporte Motor: Ingeniería de la Velocidad</h1>
+        <p>Explora la tecnología, innovación y física detrás de las disciplinas más exigentes del automovilismo mundial.</p>
+        <div class="search-container">
+            <input type="text" id="searchBox" placeholder="Buscar por categoría o tecnología..." class="search-input">
+        </div>
     </section>
 
     <main class="container">
         
+        <!-- FÓRMULA 1 -->
         <section class="category-card f1" id="f1">
             <div class="card-header">
-                <h2>Fórmula 1</h2>
-                <span class="badge badge-warm">Cúspide Híbrida</span>
-            </div>
-            <p class="description">La F1 es el laboratorio flotante de la eficiencia energética y la aerodinámica extrema.</p>
-            <div class="tech-grid">
-                <div class="tech-item">
-                    <h3>Unidad de Potencia</h3>
-                    <p>Motores V6 Turbo de 1.6 litros acoplados a dos motores eléctricos: el MGU-K (cinético) y el MGU-H (gases de escape), logrando una eficiencia térmica superior al 50%.</p>
+                <div>
+                    <h2>Fórmula 1</h2>
+                    <span class="category-subtitle">Elite de la velocidad terrestre</span>
                 </div>
-                <div class="tech-item">
-                    <h3>Aerodinámica</h3>
-                    <p>Uso del <strong>Efecto Suelo</strong> mediante túneles Venturi bajo el auto para "pegarlo" al asfalto, complementado con el alerón trasero móvil (DRS) para reducir la resistencia.</p>
+                <span class="badge badge-f1">Híbrida Turbo</span>
+            </div>
+            <p class="description">La F1 es el laboratorio flotante de la eficiencia energética, aerodinámica extrema y tecnología de punta. Velocidades superiores a 370 km/h y aceleraciones de 0-100 km/h en 2.1 segundos.</p>
+            <button class="expand-btn" data-expand="f1">Ver detalles técnicos</button>
+            <div class="tech-details" id="f1-details">
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h3>Unidad de Potencia Híbrida (PU)</h3>
+                        <p><strong>Configuración:</strong> Motor V6 Turbo de 1.6L + dos motores eléctricos (MGU-K y MGU-H)<br><strong>Potencia:</strong> +1000 CV combinados<br><strong>Eficiencia térmica:</strong> >50% (record mundial)<br><strong>Especial:</strong> El MGU-H recupera energía de los gases de escape.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Aerodinámica y Efecto Suelo</h3>
+                        <p><strong>Concepto:</strong> Túneles Venturi bajo el auto crean una presión negativa que "pega" el monoplaza a la pista<br><strong>Velocidad en curva:</strong> +40% vs. días anteriores<br><strong>DRS (Drag Reduction System):</strong> Alerón trasero móvil que reduce resistencia en recta.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Sistema de Transmisión</h3>
+                        <p><strong>Caja de cambios:</strong> 8 marchas sincronizadas automáticas<br><strong>Cambio:</strong> &lt;100 milisegundos<br><strong>Diferencial:</strong> Accionable en tiempo real durante la carrera.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Suspensión y Frenado</h3>
+                        <p><strong>Suspensión:</strong> Recorrido mínimo (~50mm), rigidez máxima<br><strong>Frenos:</strong> Discos de cerámica que alcanzan 1000°C<br><strong>Presión de frenado:</strong> 350 bares en 2-3 segundos de desaceleración.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Neumáticos de F1</h3>
+                        <p><strong>Proveedor único:</strong> Pirelli<br><strong>Compuestos:</strong> Blandos, medios, duros (coloridos) y intermedios<br><strong>Desgaste:</strong> Pierden rendimiento cada 2-3 vueltas tras la instalación.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Electrónica y Telemetría</h3>
+                        <p><strong>Sensores:</strong> +200 en el monoplaza<br><strong>Datos por vuelta:</strong> 4 GB de información<br><strong>Línea de radio:</strong> Comunicación en tiempo real con ingenieros.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- EQUIPOS F1 2026 -->
+            <button class="expand-btn" data-expand="teams-f1">Ver los 11 equipos</button>
+            <div class="tech-details" id="teams-f1-details">
+                <h3 style="margin: 1.5rem 0 1rem; font-size: 1.5rem; color: #06b6d4;">Escuderías de F1 2026</h3>
+                <div class="teams-grid">
+                    <!-- Mercedes -->
+                    <div class="team-card" style="--team-color: #00d4be">
+                        <div class="team-header">
+                            <h4>Mercedes-AMG</h4>
+                            <div class="team-badge" style="background: #00d4be;">🏆</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> 8 (últimas 8 temporadas)</p>
+                        <p class="team-stat"><strong>Motor:</strong> Mercedes PU106D</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Kimi Antonelli, George Russell</p>
+                        <p class="team-stat"><strong>Chasis:</strong> Mercedes W16</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> $168M USD (Cap Budget)</p>
+                        <p class="team-stat"><strong>Sede:</strong> Brackley, Reino Unido</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🥇 #1 (era híbrida)</p>
+                        <p class="team-description">La escudería más dominante de la era híbrida, con tecnología en baterías y sistemas MGU-K líderes en la industria. Kimi Antonelli es la nueva generación Mercedes.</p>
+                    </div>
+
+                    <!-- Ferrari -->
+                    <div class="team-card" style="--team-color: #dc0000">
+                        <div class="team-header">
+                            <h4>Ferrari</h4>
+                            <div class="team-badge" style="background: #dc0000;">🔴</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> 16 (históricos)</p>
+                        <p class="team-stat"><strong>Motor:</strong> Ferrari 066/7 V6 Turbo</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Charles Leclerc, Lewis Hamilton</p>
+                        <p class="team-stat"><strong>Chasis:</strong> Ferrari SF-26</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> $168M USD (Cap Budget)</p>
+                        <p class="team-stat"><strong>Sede:</strong> Maranello, Italia</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🥈 #2 (75 años)</p>
+                        <p class="team-description">La escudería histórica y legendaria enfocada en recuperar campeones con motor potente y aerodinámica renovada. Hamilton busca igualar el legado de Schumacher.</p>
+                    </div>
+
+                    <!-- McLaren -->
+                    <div class="team-card" style="--team-color: #ff8700">
+                        <div class="team-header">
+                            <h4>McLaren</h4>
+                            <div class="team-badge" style="background: #ff8700;">🟠</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> 8 (históricos)</p>
+                        <p class="team-stat"><strong>Motor:</strong> Mercedes PU106D</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Lando Norris, Oscar Piastri</p>
+                        <p class="team-stat"><strong>Chasis:</strong> McLaren MCL36</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> $168M USD (Cap Budget)</p>
+                        <p class="team-stat"><strong>Sede:</strong> Woking, Reino Unido</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🥉 #3 (post-2000)</p>
+                        <p class="team-description">Equipo histórico en resurgimiento con motor Mercedes de última generación. Norris y Piastri representan la nueva generación talentosa.</p>
+                    </div>
+
+                    <!-- Red Bull Racing -->
+                    <div class="team-card" style="--team-color: #1e3c72">
+                        <div class="team-header">
+                            <h4>Red Bull Racing</h4>
+                            <div class="team-badge" style="background: #1e3c72;">🔵</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> 5 (2010-2013, 2022)</p>
+                        <p class="team-stat"><strong>Motor:</strong> Ford PU106D Hybrid</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Max Verstappen, Isack Hadjar</p>
+                        <p class="team-stat"><strong>Chasis:</strong> Red Bull RB21</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> $168M USD (Cap Budget)</p>
+                        <p class="team-stat"><strong>Sede:</strong> Milton Keynes, Reino Unido</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🥈 #2 (2022-2025)</p>
+                        <p class="team-description">Potencia energética extrema con aerodinámica radical. Verstappen domina, Hadjar se entrena para el futuro. Innovadores en suspensión y control de tracción.</p>
+                    </div>
+
+                    <!-- Alpine -->
+                    <div class="team-card" style="--team-color: #0093d0">
+                        <div class="team-header">
+                            <h4>Alpine</h4>
+                            <div class="team-badge" style="background: #0093d0;">💎</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> 2 (como Renault: 2005, 2006)</p>
+                        <p class="team-stat"><strong>Motor:</strong> Alpine A246 V6 Turbo</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Pierre Gasly, Jack Doohan</p>
+                        <p class="team-stat"><strong>Chasis:</strong> Alpine A526</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> $135M USD (medio-bajo)</p>
+                        <p class="team-stat"><strong>Sede:</strong> Enstone, Reino Unido</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🟡 #6 (mid-field)</p>
+                        <p class="team-description">Fabricante francés con motor propio, enfoque en tecnología híbrida sostenible. Gasly es experto en maximizar recursos limitados.</p>
+                    </div>
+
+                    <!-- Racing Bulls (ex-AlphaTauri) -->
+                    <div class="team-card" style="--team-color: #00ffff">
+                        <div class="team-header">
+                            <h4>Racing Bulls</h4>
+                            <div class="team-badge" style="background: #00ffff; color: black;">⚡</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> Ninguno</p>
+                        <p class="team-stat"><strong>Motor:</strong> Red Bull Ford PU106D</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Yuki Tsunoda, Nio Kari</p>
+                        <p class="team-stat"><strong>Chasis:</strong> Racing Bulls RB25</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> $140M USD</p>
+                        <p class="team-stat"><strong>Sede:</strong> Faenza, Italia</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🟡 #9 (junior team)</p>
+                        <p class="team-description">Equipo junior de Red Bull Racing enfocado en desarrollo de pilotos jóvenes. Puerta de entrada a Red Bull Racing.</p>
+                    </div>
+
+                    <!-- Haas F1 Team -->
+                    <div class="team-card" style="--team-color: #ffffff; border: 2px solid #333">
+                        <div class="team-header">
+                            <h4>Haas F1 Team</h4>
+                            <div class="team-badge" style="background: #4a4a4a;">🇺🇸</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> Ninguno</p>
+                        <p class="team-stat"><strong>Motor:</strong> Ferrari 066/7 V6 Turbo</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Nico Hulkenberg, Kevin Magnussen</p>
+                        <p class="team-stat"><strong>Chasis:</strong> Haas VF-26</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> $145M USD</p>
+                        <p class="team-stat"><strong>Sede:</strong> Kannapolis, Carolina del Norte (USA)</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🟡 #7 (back-marker)</p>
+                        <p class="team-description">Equipo americano con motor Ferrari. Hulkenberg y Magnussen traen experiencia veterana a la parrilla.</p>
+                    </div>
+
+                    <!-- Williams -->
+                    <div class="team-card" style="--team-color: #005aff">
+                        <div class="team-header">
+                            <h4>Williams</h4>
+                            <div class="team-badge" style="background: #005aff;">🏁</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> 9 (históricos)</p>
+                        <p class="team-stat"><strong>Motor:</strong> Mercedes PU106D</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Carlos Sainz, Alexander Albon</p>
+                        <p class="team-stat"><strong>Chasis:</strong> Williams FW46</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> $155M USD</p>
+                        <p class="team-stat"><strong>Sede:</strong> Grove, Reino Unido</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🟣 #3 (1980-1997)</p>
+                        <p class="team-description">Leyenda histórica en resurgimiento con motor Mercedes. Sainz y Albon buscan devolver el brillo de victorias al equipo.</p>
+                    </div>
+
+                    <!-- Audi -->
+                    <div class="team-card" style="--team-color: #c41e3a">
+                        <div class="team-header">
+                            <h4>Audi F1 Team</h4>
+                            <div class="team-badge" style="background: #c41e3a;">🔴</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> Ninguno (debut 2026)</p>
+                        <p class="team-stat"><strong>Motor:</strong> Audi F1 V6 Turbo Activo</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Por anunciarse</p>
+                        <p class="team-stat"><strong>Chasis:</strong> Audi F1 01</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> $500M+ USD (inversión masiva)</p>
+                        <p class="team-stat"><strong>Sede:</strong> Neuburg an der Donau, Alemania</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🆕 Nueva</p>
+                        <p class="team-description">Entrada oficial de Audi a F1 2026 con inversión masiva. Nuevo fabricante de motores con tecnología revolucionaria MGU-H avanzada.</p>
+                    </div>
+
+                    <!-- Cadillac -->
+                    <div class="team-card" style="--team-color: #ffcc00; color: #000">
+                        <div class="team-header">
+                            <h4>Cadillac F1 Team</h4>
+                            <div class="team-badge" style="background: #ffcc00; color: black;">⭐</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> Ninguno (nuevo)</p>
+                        <p class="team-stat"><strong>Motor:</strong> Ferrari 066/7 V6 Turbo</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Por anunciarse (elite esperada)</p>
+                        <p class="team-stat"><strong>Chasis:</strong> Cadillac F1 GM-01</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> Sin límite (lujo GM)</p>
+                        <p class="team-stat"><strong>Sede:</strong> Detroit, Michigan (USA)</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🆕 Nueva</p>
+                        <p class="team-description">Equipo de lujo General Motors con enfoque en tecnología avanzada. Potencial de competencia inmediata al debut.</p>
+                    </div>
+
+                    <!-- Aston Martin -->
+                    <div class="team-card" style="--team-color: #00505f">
+                        <div class="team-header">
+                            <h4>Aston Martin F1 Team</h4>
+                            <div class="team-badge" style="background: #00505f;">🟣</div>
+                        </div>
+                        <p class="team-stat"><strong>Campeonatos:</strong> Ninguno</p>
+                        <p class="team-stat"><strong>Motor:</strong> Aston Martin AMR50 V6 Turbo</p>
+                        <p class="team-stat"><strong>Pilotos:</strong> Fernando Alonso, Lance Stroll</p>
+                        <p class="team-stat"><strong>Chasis:</strong> Aston Martin AMR26</p>
+                        <p class="team-stat"><strong>Presupuesto:</strong> $300M+ USD (multimillonaria)</p>
+                        <p class="team-stat"><strong>Sede:</strong> Silverstone, Reino Unido</p>
+                        <p class="team-stat"><strong>Ranking histórico:</strong> 🟢 Ambicioso</p>
+                        <p class="team-description">Fabricante de autos de lujo británico con inversión multimillonaria. Motor propio AMR50 desde 2026. Alonso busca su tercer título.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- FÓRMULA E -->
         <section class="category-card fe" id="fe">
             <div class="card-header">
-                <h2>Fórmula E</h2>
-                <span class="badge badge-cold">Electrificación Pura</span>
-            </div>
-            <p class="description">El banco de pruebas urbano para el futuro de la movilidad eléctrica masiva.</p>
-            <div class="tech-grid">
-                <div class="tech-item">
-                    <h3>Tren Motriz Eléctrico</h3>
-                    <p>Ausencia de motor de combustión. Utilizan un motor eléctrico trasero (y uno delantero de regeneración) que entrega el torque de forma instantánea, alcanzando eficiencias del 95%.</p>
+                <div>
+                    <h2>Fórmula E</h2>
+                    <span class="category-subtitle">La revolución urbana eléctrica</span>
                 </div>
-                <div class="tech-item">
-                    <h3>Regeneración de Energía</h3>
-                    <p>Los autos del Gen3 no tienen frenos hidráulicos traseros tradicionales; se detienen casi por completo mediante la resistencia del motor eléctrico, recuperando hasta el 40% de la energía de la carrera.</p>
+                <span class="badge badge-fe">100% Eléctrica</span>
+            </div>
+            <p class="description">El campeonato urbano que celebra la movilidad eléctrica del futuro. Circuitos en ciudades, tecnología de punta en baterías y regeneración energética extrema.</p>
+            <button class="expand-btn" data-expand="fe">Ver detalles técnicos</button>
+            <div class="tech-details" id="fe-details">
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h3>Tren Motriz Eléctrico Gen3</h3>
+                        <p><strong>Potencia:</strong> 350 kW (476 CV)<br><strong>Torque:</strong> Entrega instantánea desde 0 rpm<br><strong>Peso:</strong> ~798 kg (más pesado que F1 por batería)<br><strong>Velocidad máxima:</strong> 280 km/h.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Sistema de Baterías</h3>
+                        <p><strong>Capacidad:</strong> 52 kWh por carrera<br><strong>Tecnología:</strong> Celdas de ión-litio personalizado<br><strong>Autonomía:</strong> Completar carrera de 45 min + 5 min de arranque caliente<br><strong>Carga rápida:</strong> 35-40 min entre eventos.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Regeneración de Energía</h3>
+                        <p><strong>Motor delantero regenerador:</strong> Recupera energía en frenada<br><strong>Sin frenos traseros:</strong> Usa solo la resistencia motor<br><strong>Recuperación:</strong> Hasta 40% de energía por vuelta.<p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Aerodinámica Urbana</h3>
+                        <p><strong>Filosofía:</strong> Menor velocidad que F1, pero estabilidad en baches<br><strong>Factor de arrastre (Cd):</strong> ≈0.78 (similar a autos de calle)<br><strong>Velocidad en recta:</strong> Limitada electrónicamente para consistencia.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Sistema de Cambio Dinámico (Attack Mode)</h3>
+                        <p><strong>Concepto:</strong> Modo turbo controlado por el piloto<br><strong>Duración:</strong> Ventanas predefinidas de 4 minutos<br><strong>Energía extra:</strong> +50 kW adicionales durante el ataque.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Neumáticos y Suspensión</h3>
+                        <p><strong>Proveedor:</strong> Michelin<br><strong>Recambios:</strong> Un juego por carrera<br><strong>Suspensión:</strong> Adaptativa para superficies urbanas defectuosas.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- MotoGP -->
+        <section class="category-card motogp" id="motogp">
+            <div class="card-header">
+                <div>
+                    <h2>MotoGP</h2>
+                    <span class="category-subtitle">Dos ruedas a velocidad extrema</span>
+                </div>
+                <span class="badge badge-motogp">Moto Híbrida</span>
+            </div>
+            <p class="description">El campeonato de motos más rápidas del mundo. Ángulos de inclinación superiores a 63 grados, velocidades de 310 km/h y tecnología de control dinámico.</p>
+            <button class="expand-btn" data-expand="motogp">Ver detalles técnicos</button>
+            <div class="tech-details" id="motogp-details">
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h3>Bloque Motor (V4 Turbo - desde 2026)</h3>
+                        <p><strong>Configuración:</strong> V4 Turbo de 850cc<br><strong>Potencia:</strong> 375+ CV<br><strong>RPM máximas:</strong> 16,500 rpm<br><strong>Innovación:</strong> Sistemas híbridos KERS permiten +30 CV extra.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Aerodinámica de Motos</h3>
+                        <p><strong>Winglets:</strong> Alerones pequeños en fairing que generan carga aerodinámica<br><strong>Centro de presión:</strong> Mantiene estabilidad a altas velocidades<br><strong>Velocidad en chicane:</strong> Frenadas de 300 a 100 km/h en &lt;2 segundos.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Sistema de Suspensión</h3>
+                        <p><strong>Inclinación máxima:</strong> 64 grados (parecido que F1 en curva)<br><strong>Amortiguadores:</strong> Hidráulicos ajustables en pista por los mecánicos<br><strong>Rango de marchas:</strong> 250 configuraciones posibles.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Neumáticos Michelin</h3>
+                        <p><strong>Compuestos:</strong> Blandos, medios, duros (según clima)<br><strong>Diámetro:</strong> 120/70 delante, 190/55 atrás<br><strong>Presión:</strong> Ajuste crítico de 2.1-2.3 bar durante carrera.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Frenos Carbocerámicos</h3>
+                        <p><strong>Potencia:</strong> Desaceleración de 1.5G<br><strong>Temperatura:</strong> 800-1000°C en frenadas<br><strong>Especial:</strong> Sistemas ABS y control de tracción (rider-friendly).</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Electrónica y Control Dinámico</h3>
+                        <p><strong>ECU:</strong> Controlador de motor en tiempo real<br><strong>Mapas de motor:</strong> 6-8 diferentes para diferentes secciones de pista<br><strong>Control de tracción:</strong> Crítico en salida de curva.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RALLY / WRC -->
         <section class="category-card rally" id="rally">
             <div class="card-header">
-                <h2>Rally (WRC)</h2>
-                <span class="badge badge-rally">Resistencia Híbrida</span>
-            </div>
-            <p class="description">Ingeniería diseñada para soportar impactos severos, saltos y superficies de baja adherencia.</p>
-            <div class="tech-grid">
-                <div class="tech-item">
-                    <h3>Tracción Total (AWD)</h3>
-                    <p>Sistemas de tracción en las cuatro ruedas con diferenciales mecánicos que distribuyen el par de manera óptima entre ejes para garantizar el control en grava, nieve o asfalto.</p>
+                <div>
+                    <h2>Rally / WRC</h2>
+                    <span class="category-subtitle">Resistencia en tierra y nieve</span>
                 </div>
-                <div class="tech-item">
-                    <h3>Suspensión de Largo Recorrido</h3>
-                    <p>Amortiguadores hidráulicos avanzados con recorridos de hasta 300mm, capaces de absorber saltos de metros de altura y mantener los neumáticos en contacto con el suelo.</p>
+                <span class="badge badge-rally">AWD Híbrido</span>
+            </div>
+            <p class="description">Competencias en superficies variadas (grava, asfalto, nieve). Requiere máxima durabilidad, tracción total y suspensión con recorrido extremo.</p>
+            <button class="expand-btn" data-expand="rally">Ver detalles técnicos</button>
+            <div class="tech-details" id="rally-details">
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h3>Tracción Total (AWD)</h3>
+                        <p><strong>Sistema:</strong> Tracción en las 4 ruedas permanente<br><strong>Diferenciales:</strong> Mecánicos y controlados electrónicamente<br><strong>Distribución de torque:</strong> Adaptable 50/50 a 65/35 delante/atrás según superficie.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Suspensión de Largo Recorrido</h3>
+                        <p><strong>Recorrido:</strong> 300+ mm (10x más que F1)<br><strong>Amortiguadores:</strong> Hidráulicos con válvulas ajustables<br><strong>Capacidad:</strong> Absorber saltos de 2+ metros manteniendo tracción.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Motor Híbrido WRC+</h3>
+                        <p><strong>Arquitectura:</strong> Motor de 1.6L Turbo + motor eléctrico (EHRS)<br><strong>Potencia:</strong> 500+ CV<br><strong>Torque:</strong> Entrega consistente en todas las superficies<br><strong>EHRS (Energy Harvesting & Recovery):</strong> Sistema híbrido único.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Neumáticos Multi-Superficie</h3>
+                        <p><strong>Opciones:</strong> Grava, asfalto, nieve (con clavos), barro<br><strong>Cambio:</strong> En paradas programadas (1-3 veces en evento)<br><strong>Pattern único:</strong> Cada superficie requiere diferente grip.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Carrocería Reforzada</h3>
+                        <p><strong>Estructura:</strong> Jaula de seguridad + placas protectoras<br><strong>Peso:</strong> 1200+ kg (pesado vs. F1)<br><strong>Especial:</strong> Resistencia a impactos laterales extremos.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Sistemas de Control</h3>
+                        <p><strong>Control de tracción:</strong> Crítico en grava mojada<br><strong>Sistema de frenos:</strong> ABS adaptativo<br><strong>Diferencial trasero electrónico (EDS):</strong> Distribuye torque óptimamente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESISTENCIA / ENDURANCE -->
+        <section class="category-card endurance" id="endurance">
+            <div class="card-header">
+                <div>
+                    <h2>Carreras de Resistencia</h2>
+                    <span class="category-subtitle">24h, Le Mans, Daytona</span>
+                </div>
+                <span class="badge badge-endurance">Híbrida LMDh</span>
+            </div>
+            <p class="description">Competencias de larga duración (24h, 1000 km) que priorizan confiabilidad, eficiencia energética y gestión térmica extrema.</p>
+            <button class="expand-btn" data-expand="endurance">Ver detalles técnicos</button>
+            <div class="tech-details" id="endurance-details">
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h3>Chasis LMDh (Estándar desde 2023)</h3>
+                        <p><strong>Plataforma:</strong> Chasis común para todas las marcas<br><strong>Peso:</strong> Mínimo 1030 kg<br><strong>Durabilidad:</strong> Diseño para resistir 24+ horas de carrera continua.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Unidad de Potencia Híbrida LMDh</h3>
+                        <p><strong>Motor turbo:</strong> V8 o V6 Turbo con ±680 CV<br><strong>MGU-K:</strong> Motor eléctrico regenerador de 160 CV<br><strong>Energía total:</strong> 840+ CV<br><strong>Especial:</strong> Equilibrio entre potencia y eficiencia por resistencia.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Gestión Térmica Extrema</h3>
+                        <p><strong>Radiadores:</strong> Múltiples para mantener temperatura<br><strong>Sistema de refrigeración:</strong> Circulación 24/7<br><strong>Aire acondicionado cockpit:</strong> Para mantener piloto alerta en 24h.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Eficiencia de Combustible</h3>
+                        <p><strong>Estrategia:</strong> Consumo ~3-4 L/100km<br><strong>Paradas de abastecimiento:</strong> Cada 50-60 min de carrera<br><strong>Batería híbrida:</strong> Se recarga constantemente en uso.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Sistemas de Confort y Seguridad</h3>
+                        <p><strong>Cockpit:</strong> Aire acondicionado, estereo para comunicación<br><strong>Asiento:</strong> Ajustable para 3 pilotos diferentes<br><strong>Cinturones:</strong> Sistema de seguridad multinivel.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Neumáticos Pirelli todo-clima</h3>
+                        <p><strong>Compuestos:</strong> Wet, intermediate, slick<br><strong>Desgaste:</strong> Bajo para resistencia de 24h<br><strong>Cambios:</strong> Cada 4-6 horas de carrera según desgaste.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TURISMO -->
+        <section class="category-card turismo" id="turismo">
+            <div class="card-header">
+                <div>
+                    <h2>Turismo (WTCR, TCAM)</h2>
+                    <span class="category-subtitle">Autos cercanos a la calle</span>
+                </div>
+                <span class="badge badge-turismo">Derivado de serie</span>
+            </div>
+            <p class="description">Campeonatos basados en autos de serie modificados. Priorizan la competencia equilibrada, costo controlado y emoción cercana a la realidad.</p>
+            <button class="expand-btn" data-expand="turismo">Ver detalles técnicos</button>
+            <div class="tech-details" id="turismo-details">
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h3>Base de Serie</h3>
+                        <p><strong>Vehículos:</strong> Manufacturados en serie (~2000+ unidades)<br><strong>Motores:</strong> La mayoría de 2.0L turbo (WTCR)<br><strong>Potencia:</strong> 340-370 CV regulados<br><strong>Filosofía:</strong> Equilibrio entre performance y accesibilidad.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Restricciones Técnicas</h3>
+                        <p><strong>Boost limitado:</strong> Reguladores de turbo idénticos<br><strong>Setup suspensión:</strong> Rango restrictivo (no cambios extremos)<br><strong>ECU:</strong> Permisión limitada de mapas de motor.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Neumáticos</h3>
+                        <p><strong>Proveedor:</strong> Comúnmente Goodyear (WTCR)<br><strong>Duro:</strong> Ambos pilotos usan mismos compuestos<br><strong>Ciclo vida:</strong> 2 juegos de neumáticos por carrera.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Aerodinámoca Limitada</h3>
+                        <p><strong>Alerón trasero:</strong> Altura y ángulo limitados<br><strong>Splitter delantero:</strong> Reglamentado<br><strong>Especial:</strong> Mantienen apariencia cercana a la serie.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Sistemas de Frenado y Transmisión</h3>
+                        <p><strong>Frenos:</strong> Pastillas deportivas, discos perforados permitidos<br><strong>Transmisión:</strong> Manual o automático según serie base<br><strong>Diferencial:</strong> Setup técnico permitido.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Carrocería y Peso</h3>
+                        <p><strong>Peso mínimo:</strong> 1350+ kg dependiendo serie<br><strong>Carrocería:</strong> Debe mantener aspecto de calle<br><strong>Modificaciones:</strong> Ventilaciones, spoilers limitados.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KARTING -->
+        <section class="category-card karting" id="karting">
+            <div class="card-header">
+                <div>
+                    <h2>Karting</h2>
+                    <span class="category-subtitle">La base de todos los campeones</span>
+                </div>
+                <span class="badge badge-karting">Monocilíndrico</span>
+            </div>
+            <p class="description">La disciplina de entrada al automovilismo profesional. Requiere precisión extrema, reacción rápida y manejo de Setup técnico avanzado.</p>
+            <button class="expand-btn" data-expand="karting">Ver detalles técnicos</button>
+            <div class="tech-details" id="karting-details">
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <h3>Motor Comúnmente 4 Tiempos</h3>
+                        <p><strong>Cilindrada:</strong> 80-125cc según categoría<br><strong>Potencia:</strong> 15-25 CV (muy ligero = potencia/peso excepcional)<br><strong>RPM máximas:</strong> 14,000-18,000 rpm<br><strong>Combustible:</strong> Gasolina super, control de consumo estricto.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Embrague y Transmisión</h3>
+                        <p><strong>Embrague:</strong> Centrífugo automático<br><strong>Transmisión:</strong> Variador con correas ajustables<br><strong>Ratios personalizables:</strong> Según circuito (4-6 opciones).</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Chasis de Acero</h3>
+                        <p><strong>Marco:</strong> Tubería soldada simple<br><strong>Peso máximo:</strong> 35-40 kg total (sin piloto)<br><strong>Rigidez:</strong> Crítica para respuesta rápida en curvas cerradas.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Suspensión Minimalista</h3>
+                        <p><strong>Horquillas delante:</strong> Rigidez fija ajustable<br><strong>Brazos traseros:</strong> Resortes intercambiables<br><strong>Camber/Toe:</strong> Ajustes sutiles con alto impacto.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Neumáticos Pequeños</h3>
+                        <p><strong>Dimensiones:</strong> 11x5 delante, 10x4.5 atrás aproximadamente<br><strong>Compuestos:</strong> Blandos y medios según clima<br><strong>Presión crítica:</strong> ±0.1 bar = diferencia notable en performance.</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Equipos de Seguridad</h3>
+                        <p><strong>Casco:</strong> Homologado FIA/CIK<br><strong>Traje:</strong> Resistente al fuego nominoo<br><strong>Arnés:</strong> Mínimo cuatro puntos de sujeción.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
     </main>
 
+    <!-- GLOSARIO TÉCNICO -->
+    <section class="glossary-section">
+        <h2>Glosario Técnico del Deporte Motor</h2>
+        <div class="glossary-grid">
+            <div class="glossary-item">
+                <h4>AWD (All-Wheel Drive)</h4>
+                <p>Tracción en las 4 ruedas. Distribuye el torque entre ejes delantero y trasero para máxima tracción.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>MGU-K (Motor Generator Unit - Kinetic)</h4>
+                <p>Motor eléctrico que recupera energía del sistema de frenado en F1 e Híbridos.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Efecto Suelo</h4>
+                <p>Fenómeno aerodinámico que crea presión negativa bajo el auto, pegándolo a la pista sin sacrificar velocidad.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>DRS (Drag Reduction System)</h4>
+                <p>Sistema de F1 que reduces la resistencia aerodinámica abriendo el alerón trasero en rectas designadas.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Diferencial</h4>
+                <p>Mecanismo que permite que las ruedas giren a diferentes velocidades en curvas, esencial para tracción y maniobrabilidad.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Regeneración</h4>
+                <p>Conversión de energía cinética (frenada) a energía eléctrica almacenada en baterías. Clave en híbridos y eléctricos.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Turbo / Turbocompresor</h4>
+                <p>Compresor accionado por gases de escape que aumenta la cantidad de aire al motor, incrementando potencia.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Attack Mode</h4>
+                <p>Modo especial en Fórmula E donde pilotos ganan potencia extra temporal en ventanas predefinidas.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Downforce (Carga Aerodinámica)</h4>
+                <p>Fuerza aerodinámica que presiona el auto contra la pista, "pegándolo" a ella para mejorar grip.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Balasto (Ballast)</h4>
+                <p>Peso añadido a ciertos autos para igualar competencia cuando un piloto es muy rápido.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Delta Lap (Diferencial de vuelta)</h4>
+                <p>Diferencia de tiempo entre vueltas consecutivas. Usado para analizar consistencia y desgaste de neumáticos.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Slip Angle</h4>
+                <p>Ángulo entre la dirección que apunta la rueda y su dirección real de movimiento. Crítico en el límite del grip.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARATIVA TÉCNICA INTERACTIVA -->
+    <section class="comparison-section">
+        <h2>Comparativa de Disciplinas</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Métrica</th>
+                    <th>F1</th>
+                    <th>MotoGP</th>
+                    <th>Fórmula E</th>
+                    <th>Rally</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Velocidad Máx.</strong></td>
+                    <td>370+ km/h</td>
+                    <td>310+ km/h</td>
+                    <td>280 km/h</td>
+                    <td>190+ km/h</td>
+                </tr>
+                <tr>
+                    <td><strong>0-100 km/h</strong></td>
+                    <td>2.1 seg</td>
+                    <td>2.8 seg</td>
+                    <td>3.0 seg</td>
+                    <td>3.5-4.0 seg</td>
+                </tr>
+                <tr>
+                    <td><strong>Potencia</strong></td>
+                    <td>1000+ CV</td>
+                    <td>375+ CV</td>
+                    <td>476 CV</td>
+                    <td>500+ CV (Híbrido)</td>
+                </tr>
+                <tr>
+                    <td><strong>Peso</strong></td>
+                    <td>798 kg</td>
+                    <td>157 kg</td>
+                    <td>798 kg</td>
+                    <td>1200+ kg</td>
+                </tr>
+                <tr>
+                    <td><strong>Downforce</strong></td>
+                    <td>5G+</td>
+                    <td>N/A (Moto)</td>
+                    <td>2G</td>
+                    <td>Mínimo</td>
+                </tr>
+                <tr>
+                    <td><strong>Inclinación Máx.</strong></td>
+                    <td>N/A</td>
+                    <td>64°+</td>
+                    <td>N/A</td>
+                    <td>Minimal</td>
+                </tr>
+                <tr>
+                    <td><strong>Duración Carrera</strong></td>
+                    <td>2 horas</td>
+                    <td>45 min</td>
+                    <td>45 min (+5)</td>
+                    <td>3-5 horas</td>
+                </tr>
+                <tr>
+                    <td><strong>Tipo Motor</strong></td>
+                    <td>V6 Híbrido Turbo</td>
+                    <td>V4 Turbo</td>
+                    <td>Eléctrico</td>
+                    <td>V6 Híbrido Turbo</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
     <footer>
-        <p>&copy; 2026 MotoTech Fundamentos. Diseñado con pasión por la ingeniería.</p>
+        <p>&copy; 2026 MotorLab. Enciclopedia técnica del Deporte Motor.<br>Diseñado con pasión por la ingeniería, la velocidad y la innovación.</p>
     </footer>
 
     <script src="script.js"></script>
